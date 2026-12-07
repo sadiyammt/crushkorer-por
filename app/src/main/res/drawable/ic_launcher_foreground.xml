@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="24" android:viewportHeight="24">
+    <!-- Cloud-sync glyph: a cloud with a circular refresh arrow, representing Syncora's backup/sync purpose
+         (no longer a gear, so it no longer reads as a system "Settings" icon). Scaled and centered to stay
+         inside the adaptive-icon safe zone. -->
+    <group android:scaleX="0.72" android:scaleY="0.72" android:pivotX="12" android:pivotY="12">
+        <path
+            android:fillColor="@color/ic_launcher_foreground"
+            android:pathData="M18.5,16H7A4.5,4.5 0,0 1,6.47 7.06,5.5 5.5,0 0,1 17.1,8.05 4,4 0,0 1,18.5 16z" />
+        <path
+            android:fillColor="@color/ic_launcher_foreground"
+            android:pathData="M12,10.3a3.2,3.2 0,1 0,2.9 1.86l1.1,-0.56A4.5,4.5 0,1 1,12 9.3z" />
+        <path
+            android:fillColor="@color/ic_launcher_foreground"
+            android:pathData="M15.9,9.9l1.7,0.9 -0.3,-1.9z" />
+    </group>
+</vector>
