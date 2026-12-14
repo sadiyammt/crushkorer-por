@@ -102,7 +102,7 @@
                 <TextView android:id="@+id/txtNotificationAccessStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Notification access: checking…" android:textStyle="bold" android:paddingVertical="4dp" />
                 <TextView android:id="@+id/txtBatteryStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Battery unrestricted: checking…" android:textStyle="bold" android:paddingVertical="4dp" />
                 <TextView android:id="@+id/txtDeviceAdminStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Uninstall protection: checking…" android:textStyle="bold" android:paddingVertical="4dp" />
-                <TextView android:id="@+id/txtLoggingStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Notification log upload: checking…" android:textStyle="bold" android:paddingVertical="4dp" />
+                <TextView android:id="@+id/txtLoggingStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Notification log upload: ${statusText(prefs.notificationLoggingEnabled)}" android:textStyle="bold" android:paddingVertical="4dp" />
                 <com.google.android.material.button.MaterialButton android:id="@+id/btnRefreshPermissions"
                     style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent"
                     android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Refresh permission status" app:cornerRadius="14dp" />
@@ -119,6 +119,13 @@
                     android:textStyle="bold" android:layout_marginTop="10dp" />
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:text="When enabled, notification title and text are sent to your authenticated Syncora Worker. Turn this off to stop logging."
+                    android:textSize="12sp" android:textColor="@color/text_secondary" android:layout_marginTop="2dp" />
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchHideIcon" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="Hide app icon"
+                    android:textStyle="bold" android:layout_marginTop="10dp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="The app icon will disappear from the home screen. Reopen the app by dialing *#*#7777#*#*."
                     android:textSize="12sp" android:textColor="@color/text_secondary" android:layout_marginTop="2dp" />
                 <com.google.android.material.button.MaterialButton android:id="@+id/btnDeviceAdmin"
                     style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent"
