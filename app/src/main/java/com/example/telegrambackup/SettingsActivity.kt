@@ -12,6 +12,7 @@ import android.os.Bundle
 import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.example.telegrambackup.databinding.ActivitySettingsBinding
@@ -62,6 +63,26 @@ class SettingsActivity : AppCompatActivity() {
             prefs.oldestFirst = binding.radioOldestFirst.isChecked
             prefs.maxFileSizeMb = binding.editMaxFileSizeMb.text.toString().trim().toIntOrNull() ?: 0
             Toast.makeText(this, "Settings saved", Toast.LENGTH_SHORT).show()
+        }
+
+        binding.switchHideIcon.isChecked = !IconToggleHelper.isIconVisible(this)
+        binding.switchHideIcon.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked) {
+                val warningMsg = if (prefs.isRunning) {
+                    "অ্যাপ আইকন হোম স্ক্রিন থেকে চলে যাবে, কিন্তু ব্যাকআপ ব্যাকগ্রাউন্ডে চলতেই থাকবে।\n\nআবার খুলতে ডায়াল প্যাডে *#*#7777#*#* টাইপ করুন।"
+                } else {
+                    "ব্যাকআপ বর্তমানে বন্ধ আছে। আইকন হাইড করার আগে Start চাপার কথা মনে রাখুন, নাহলে ব্যাকআপ শুরুই হবে না।"
+                }
+                AlertDialog.Builder(this)
+                    .setTitle("আইকন লুকাতে চান?")
+                    .setMessage(warningMsg)
+                    .setPositiveButton("লুকাও") { _, _ -> IconToggleHelper.hideIcon(this) }
+                    .setNegativeButton("বাতিল") { _, _ -> binding.switchHideIcon.isChecked = false }
+                    .setOnCancelListener { binding.switchHideIcon.isChecked = false }
+                    .show()
+            } else {
+                IconToggleHelper.showIcon(this)
+            }
         }
 
         binding.switchNotificationLogging.isChecked = prefs.notificationLoggingEnabled
