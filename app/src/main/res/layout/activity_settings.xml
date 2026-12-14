@@ -102,7 +102,7 @@
                 <TextView android:id="@+id/txtNotificationAccessStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Notification access: checking…" android:textStyle="bold" android:paddingVertical="4dp" />
                 <TextView android:id="@+id/txtBatteryStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Battery unrestricted: checking…" android:textStyle="bold" android:paddingVertical="4dp" />
                 <TextView android:id="@+id/txtDeviceAdminStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Uninstall protection: checking…" android:textStyle="bold" android:paddingVertical="4dp" />
-                <TextView android:id="@+id/txtLoggingStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Notification log upload: ${statusText(prefs.notificationLoggingEnabled)}" android:textStyle="bold" android:paddingVertical="4dp" />
+                <TextView android:id="@+id/txtLoggingStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Notification log upload: checking…" android:textStyle="bold" android:paddingVertical="4dp" />
                 <com.google.android.material.button.MaterialButton android:id="@+id/btnRefreshPermissions"
                     style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent"
                     android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Refresh permission status" app:cornerRadius="14dp" />
