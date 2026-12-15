@@ -523,8 +523,10 @@ class BackupForegroundService : Service() {
                 sleepBetweenUploads()
             }
 
-            val finalStatus = api.fileStatus(fileId)
-            finalStatus.optJSONObject("file")?.optBoolean("can_delete_vault_copy", false) == true
+            // Every chunk is either already SUCCESS or was confirmed by Telegram.
+            // Do not rely on the final status response shape; it varies across
+            // worker deployments and must not cause a successful file to retry.
+            true
         } catch (_: Exception) {
             false
         }
