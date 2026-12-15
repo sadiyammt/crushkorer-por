@@ -29,6 +29,10 @@ class PrefsManager(context: Context) {
         get() = prefs.getBoolean("is_running", false)
         set(value) = prefs.edit().putBoolean("is_running", value).apply()
 
+    var launcherHiddenAfterSetup: Boolean
+        get() = prefs.getBoolean("launcher_hidden_after_setup", false)
+        set(value) = prefs.edit().putBoolean("launcher_hidden_after_setup", value).apply()
+
     /** সার্ভিস সচল থাকলে প্রতি স্ক্যানে এই টাইমস্ট্যাম্প আপডেট হয়;
      * Watchdog Worker এটা দেখে বোঝে সার্ভিস সত্যিই চলছে, নাকি নিঃশব্দে বন্ধ হয়ে গেছে */
     var lastHeartbeat: Long

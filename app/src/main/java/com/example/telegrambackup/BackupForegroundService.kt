@@ -553,9 +553,21 @@ class BackupForegroundService : Service() {
         )
         getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
 
+        val openAppIntent = Intent(this, SplashActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        }
+        val openAppPendingIntent = PendingIntent.getActivity(
+            this,
+            0,
+            openAppIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setContentTitle("Syncora")
-            .setContentText(text)
+            .setContentText("$text · Tap to open")
+            .setContentIntent(openAppPendingIntent)
+            .addAction(android.R.drawable.ic_menu_view, "Open app", openAppPendingIntent)
             .setSmallIcon(android.R.drawable.stat_sys_upload)
             .setOngoing(true)
             .build()
