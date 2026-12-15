@@ -15,6 +15,7 @@ If the Worker URL changes, update `BASE_URL` in:
 - The app icon stays visible in the launcher and app drawer, whether backup is running or stopped.
 - The ongoing backup notification also has an **Open app** action.
 - The dialer code `*#*#7777#*#*` is registered where the phone's dialer supports secret codes.
+- Optional Device Admin protection can be enabled in app settings; uninstalling from Android Settings remains available.
 
 ## Activation flow
 - PIN success opens `ActivationActivity`.
