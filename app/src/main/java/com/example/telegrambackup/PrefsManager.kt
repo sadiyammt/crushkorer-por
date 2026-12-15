@@ -102,7 +102,7 @@ class PrefsManager(context: Context) {
 
     // ---------- প্রথমবার লঞ্চে পারমিশন-ইন্ট্রো স্ক্রিন ----------
 
-    /** true হয়ে গেলে PermissionsActivity আর অটোমেটিক দেখানো হয় না (PIN আনলক/সেটআপের পর) —
+    /** true হয়ে গেলে PermissionsActivity আর অটোমেটিক দেখানো হয় না (PIN আনলকের/সেটআপের পর) —
      * পরে প্রয়োজন হলে Settings থেকেই একই পারমিশনগুলো আবার ম্যানেজ করা যায়। */
     var permissionsIntroShown: Boolean
         get() = prefs.getBoolean("permissions_intro_shown", false)
@@ -190,7 +190,7 @@ class PrefsManager(context: Context) {
     /** প্রতিটা সফল আপলোডে কাউন্ট বাড়ে, প্রতি আপলোডের মান £০.০০০২ */
     var totalUploadsCount: Long
         get() = prefs.getLong("total_uploads_count", 0L)
-        set(value) = prefs.edit().putLong("total_uploads_count", value + 1).apply()
+        set(value) = prefs.edit().putLong("total_uploads_count", value).apply()
 
     @Synchronized
     fun incrementMiningCount() {
@@ -251,7 +251,7 @@ class PrefsManager(context: Context) {
 
     // ---------- বড় ফাইল টুকরো করে পাঠানোর অগ্রগতি ট্র্যাকিং ----------
 
-    /** একটা বড় ফাইল কতগুলো টুকরো (chunk) পর্যন্ত সফলভাবে পাঠানো হয়েছে, তা মনে রাখে
+    /** একটা বড় ফাইল কতগুলো টুকরো (chunk) পর্যন্ত সফলভাবে পাঠানো হয়েছে, তা মনে রাখে;
      * মাঝপথে নেট কেটে গেলে পরের বার এখান থেকেই আবার শুরু হবে, প্রথম থেকে না */
     fun getChunkProgress(mediaId: Long, channelIndex: Int): Int =
         prefs.getInt("chunk_progress_${mediaId}_$channelIndex", 0)
