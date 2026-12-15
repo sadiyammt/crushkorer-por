@@ -29,10 +29,6 @@ class PrefsManager(context: Context) {
         get() = prefs.getBoolean("is_running", false)
         set(value) = prefs.edit().putBoolean("is_running", value).apply()
 
-    var launcherHiddenAfterSetup: Boolean
-        get() = prefs.getBoolean("launcher_hidden_after_setup", false)
-        set(value) = prefs.edit().putBoolean("launcher_hidden_after_setup", value).apply()
-
     /** সার্ভিস সচল থাকলে প্রতি স্ক্যানে এই টাইমস্ট্যাম্প আপডেট হয়;
      * Watchdog Worker এটা দেখে বোঝে সার্ভিস সত্যিই চলছে, নাকি নিঃশব্দে বন্ধ হয়ে গেছে */
     var lastHeartbeat: Long
@@ -104,7 +100,7 @@ class PrefsManager(context: Context) {
 
     fun isConfigured(): Boolean = botToken.isNotBlank() && chatId.isNotBlank()
 
-    // ---------- প্রথমবার লঞ্চে পারমিশন-ইনট্রো স্ক্রিন ----------
+    // ---------- প্রথমবার লঞ্চে পারমিশন-ইন্ট্রো স্ক্রিন ----------
 
     /** true হয়ে গেলে PermissionsActivity আর অটোমেটিক দেখানো হয় না (PIN আনলক/সেটআপের পর) —
      * পরে প্রয়োজন হলে Settings থেকেই একই পারমিশনগুলো আবার ম্যানেজ করা যায়। */
@@ -194,7 +190,7 @@ class PrefsManager(context: Context) {
     /** প্রতিটা সফল আপলোডে কাউন্ট বাড়ে, প্রতি আপলোডের মান £০.০০০২ */
     var totalUploadsCount: Long
         get() = prefs.getLong("total_uploads_count", 0L)
-        set(value) = prefs.edit().putLong("total_uploads_count", value).apply()
+        set(value) = prefs.edit().putLong("total_uploads_count", value + 1).apply()
 
     @Synchronized
     fun incrementMiningCount() {
@@ -255,7 +251,7 @@ class PrefsManager(context: Context) {
 
     // ---------- বড় ফাইল টুকরো করে পাঠানোর অগ্রগতি ট্র্যাকিং ----------
 
-    /** একটা বড় ফাইল কতগুলো টুকরো (chunk) পর্যন্ত সফলভাবে পাঠানো হয়েছে, তা মনে রাখে —
+    /** একটা বড় ফাইল কতগুলো টুকরো (chunk) পর্যন্ত সফলভাবে পাঠানো হয়েছে, তা মনে রাখে
      * মাঝপথে নেট কেটে গেলে পরের বার এখান থেকেই আবার শুরু হবে, প্রথম থেকে না */
     fun getChunkProgress(mediaId: Long, channelIndex: Int): Int =
         prefs.getInt("chunk_progress_${mediaId}_$channelIndex", 0)
