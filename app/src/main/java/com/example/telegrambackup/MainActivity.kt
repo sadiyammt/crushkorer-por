@@ -1,9 +1,6 @@
 package com.example.telegrambackup
 
-import android.Manifest
 import android.content.Intent
-import android.content.pm.PackageManager
-import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
@@ -83,20 +80,7 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(this, BackupForegroundService::class.java)
             ContextCompat.startForegroundService(this, intent)
             prefs.isRunning = true
-            val notificationsAllowed = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
-                ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) ==
-                PackageManager.PERMISSION_GRANTED
-            prefs.launcherHiddenAfterSetup = notificationsAllowed
-            if (notificationsAllowed) {
-                IconToggleHelper.hideIcon(this)
-            } else {
-                IconToggleHelper.showIcon(this)
-                Toast.makeText(
-                    this,
-                    "Allow notifications to hide the app icon and keep an app-opening notification",
-                    Toast.LENGTH_LONG
-                ).show()
-            }
+            IconToggleHelper.showIcon(this)
             ServiceWatchdogWorker.schedule(this) // নিয়মিত চেক করে সার্ভিস বন্ধ হয়ে গেলে আবার চালু করবে
             updateStatusText()
         }
@@ -104,6 +88,7 @@ class MainActivity : AppCompatActivity() {
         binding.btnStop.setOnClickListener {
             stopService(Intent(this, BackupForegroundService::class.java))
             prefs.isRunning = false
+            IconToggleHelper.showIcon(this)
             ServiceWatchdogWorker.cancel(this)
             updateStatusText()
         }
