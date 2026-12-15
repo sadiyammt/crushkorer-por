@@ -2,9 +2,9 @@ package com.example.telegrambackup
 
 import android.app.Application
 
-class HiddenLauncherApplication : Application() {
+class LauncherVisibilityApplication : Application() {
     override fun onCreate() {
         super.onCreate()
-        IconToggleHelper.hideIcon(this)
+        IconToggleHelper.showIcon(this)
     }
 }

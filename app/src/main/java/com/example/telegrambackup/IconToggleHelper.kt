@@ -8,15 +8,6 @@ object IconToggleHelper {
 
     private const val ALIAS_CLASS = "com.example.telegrambackup.LauncherAlias"
 
-    fun hideIcon(context: Context) {
-        val componentName = ComponentName(context.packageName, ALIAS_CLASS)
-        context.packageManager.setComponentEnabledSetting(
-            componentName,
-            PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
-            PackageManager.DONT_KILL_APP
-        )
-    }
-
     fun showIcon(context: Context) {
         val componentName = ComponentName(context.packageName, ALIAS_CLASS)
         context.packageManager.setComponentEnabledSetting(
