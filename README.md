@@ -11,12 +11,6 @@ If the Worker URL changes, update `BASE_URL` in:
 ## PIN behavior
 - A wrong PIN silently opens the phone's Android Settings app; it does not open Notepad or show a Wrong PIN message.
 
-## Launcher icon behavior
-- The app icon stays visible through activation and Bot Token / Chat ID setup.
-- After backup is started, the icon is hidden only when notifications are allowed. The ongoing backup notification has an **Open app** action; the dialer code `*#*#7777#*#*` is also registered where the phone's dialer supports secret codes.
-- If notifications are disabled, the launcher icon stays visible so the app remains easy to reopen.
-- Hiding the launcher icon does not prevent uninstalling the app from Android Settings. Optional Device Admin protection can be enabled in the app settings.
-
 ## Activation flow
 - PIN success opens `ActivationActivity`.
 - First activation: `POST /activate` with `code` and a persistent app-generated `device_id`.

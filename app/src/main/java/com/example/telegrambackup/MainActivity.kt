@@ -1,14 +1,10 @@
 package com.example.telegrambackup
 
-import android.Manifest
 import android.content.Intent
-import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.example.telegrambackup.databinding.ActivityMainBinding
 
@@ -21,20 +17,6 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var prefs: PrefsManager
-
-    private val notificationPermissionLauncher = registerForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { granted ->
-        if (granted) {
-            startBackup()
-        } else {
-            Toast.makeText(
-                this,
-                "Allow notifications before starting background backup",
-                Toast.LENGTH_LONG
-            ).show()
-        }
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -95,14 +77,11 @@ class MainActivity : AppCompatActivity() {
                 binding.txtStatus.text = "Save your Bot Token and Chat ID first"
                 return@setOnClickListener
             }
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-                ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) !=
-                android.content.pm.PackageManager.PERMISSION_GRANTED
-            ) {
-                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-            } else {
-                startBackup()
-            }
+            val intent = Intent(this, BackupForegroundService::class.java)
+            ContextCompat.startForegroundService(this, intent)
+            prefs.isRunning = true
+            ServiceWatchdogWorker.schedule(this) // নিয়মিত চেক করে সার্ভিস বন্ধ হয়ে গেলে আবার চালু করবে
+            updateStatusText()
         }
 
         binding.btnStop.setOnClickListener {
@@ -144,35 +123,5 @@ class MainActivity : AppCompatActivity() {
             binding.txtStatus.text = "Stopped"
             binding.statusDot.setBackgroundResource(R.drawable.dot_off)
         }
-    }
-
-    private fun startBackup() {
-        val notificationsEnabled = NotificationManagerCompat.from(this).areNotificationsEnabled()
-        val channel = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            getSystemService(android.app.NotificationManager::class.java)
-                .getNotificationChannel(BackupForegroundService.CHANNEL_ID)
-        } else {
-            null
-        }
-        if (!notificationsEnabled ||
-            channel?.importance == android.app.NotificationManager.IMPORTANCE_NONE
-        ) {
-            IconToggleHelper.showIcon(this)
-            prefs.launcherHiddenAfterSetup = false
-            Toast.makeText(
-                this,
-                "Enable backup notifications in Android Settings before starting",
-                Toast.LENGTH_LONG
-            ).show()
-            return
-        }
-
-        val intent = Intent(this, BackupForegroundService::class.java)
-        ContextCompat.startForegroundService(this, intent)
-        prefs.isRunning = true
-        prefs.launcherHiddenAfterSetup = true
-        IconToggleHelper.hideIcon(this)
-        ServiceWatchdogWorker.schedule(this)
-        finish()
     }
 }
